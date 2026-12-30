@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Agendamentos | NEW SOFA CLEAN</title>
+  <meta name="description" content="Painel local para acompanhar os agendamentos de lavagem de estofados da NEW SOFA CLEAN.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030d1c">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-body">
+  <!-- ===================== SPRITE DE ÍCONES ===================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="admin-top">
+    <div class="wrap">
+      <a href="index.html" class="brand" aria-label="NEW SOFA CLEAN — ir para o site">
+        <img class="brand-logo" src="assets/images/logo-new-sofa-clean-branco.png" alt="New Sofa Clean" width="580" height="173">
+      </a>
+      <div class="admin-top-actions">
+        <a class="btn btn-ghost-light btn-sm" href="index.html"><svg class="ico"><use href="#i-eye"/></svg> Ver site</a>
+        <button type="button" class="btn btn-light btn-sm" id="refreshBtn"><svg class="ico"><use href="#i-refresh"/></svg> Atualizar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="wrap">
+      <div class="admin-head">
+        <div>
+          <h1>Painel de agendamentos</h1>
+          <p>Acompanhe os pedidos de lavagem enviados pelo site e organize o atendimento.</p>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn"><svg class="ico"><use href="#i-download"/></svg> Exportar CSV</button>
+          <a class="btn btn-primary btn-sm" href="index.html#agendar" target="_blank" rel="noopener">Novo agendamento <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+
+      <div class="admin-notice" role="note">
+        <svg class="ico"><use href="#i-info"/></svg>
+        <div>
+          <strong>Atenção — este painel é local.</strong> Ele mostra os agendamentos salvos no armazenamento deste navegador (localStorage). Cada pedido confirmado pelo site também é enviado pelo cliente para o seu WhatsApp, que é o canal oficial de confirmação. Os dados só aparecem aqui se o agendamento tiver sido feito neste mesmo navegador/computador. Para uma gestão online compartilhada entre dispositivos, é necessário conectar um banco de dados (veja o README).
+        </div>
+      </div>
+
+      <div class="admin-stats" aria-live="polite">
+        <div class="admin-stat accent">
+          <small>Total de pedidos</small>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="admin-stat">
+          <small>Aguardando confirmação</small>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="admin-stat">
+          <small>Concluídos</small>
+          <strong id="statDone">0</strong>
+        </div>
+        <div class="admin-stat money">
+          <small>Valor estimado (ativos)</small>
+          <strong id="statValue">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <section class="admin-card" aria-label="Lista de agendamentos">
+        <div class="admin-toolbar">
+          <h2>Agendamentos</h2>
+          <div class="admin-toolbar-right">
+            <div class="admin-search">
+              <svg class="ico"><use href="#i-search"/></svg>
+              <input type="search" id="adminSearch" placeholder="Buscar nome, telefone, bairro..." aria-label="Buscar agendamentos">
+            </div>
+            <div class="admin-filters" role="group" aria-label="Filtrar por status">
+              <button type="button" class="admin-filter active" data-filter="todos">Todos</button>
+              <button type="button" class="admin-filter" data-filter="pendente">Pendentes</button>
+              <button type="button" class="admin-filter" data-filter="confirmado">Confirmados</button>
+              <button type="button" class="admin-filter" data-filter="concluido">Concluídos</button>
+              <button type="button" class="admin-filter" data-filter="cancelado">Cancelados</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminTable">
+            <thead>
+              <tr>
+                <th>Protocolo / Pedido</th>
+                <th>Cliente</th>
+                <th>Serviços</th>
+                <th>Data e horário</th>
+                <th>Endereço</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbody"></tbody>
+          </table>
+        </div>
+        <div class="admin-empty" id="adminEmpty" hidden>
+          <svg class="ico"><use href="#i-archive"/></svg>
+          <p id="adminEmptyText">Nenhum agendamento encontrado.</p>
+          <a class="btn btn-primary btn-sm" href="index.html#agendar" style="margin-top:14px">Fazer um agendamento de teste <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
+
+      <p class="admin-foot-note">
+        NEW SOFA CLEAN • Painel local — os dados ficam somente neste navegador. <a href="index.html">Voltar ao site</a>
+      </p>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
